@@ -1,3 +1,6 @@
+/* ================================
+   Design Tokens
+================================ */
 :root {
   --bg: #111013;
   --text: #f3f2f2;
@@ -11,6 +14,9 @@
   --hero-image-top: 410px;
 }
 
+/* ================================
+   Base
+================================ */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -42,7 +48,9 @@ button {
   font-family: inherit;
 }
 
-/* Hero */
+/* ================================
+   Hero Layout
+================================ */
 .hero {
   position: relative;
   min-height: var(--hero-desktop-height);
@@ -50,14 +58,15 @@ button {
   background: transparent;
 }
 
-/* Remove generated background effects */
 .hero::before,
 .hero::after,
 .hero__bg-lines {
   display: none;
 }
 
-/* Header */
+/* ================================
+   Header
+================================ */
 .site-header {
   position: relative;
   z-index: 5;
@@ -109,7 +118,10 @@ button {
   height: 2px;
   background: rgba(255, 255, 255, 0.68);
   border-radius: 99px;
-  transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s ease;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    background 0.35s ease;
 }
 
 .menu-btn:hover span {
@@ -128,7 +140,9 @@ button {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Content */
+/* ================================
+   Hero Content
+================================ */
 .hero__content {
   position: relative;
   z-index: 4;
@@ -180,7 +194,6 @@ button {
   animation: fadeUp 0.9s ease 0.18s both;
 }
 
-/* Button */
 .hero__btn {
   position: relative;
   width: 246px;
@@ -241,7 +254,9 @@ button {
   transform: translateX(120%) skewX(-18deg);
 }
 
-/* Bottom image */
+/* ================================
+   Hero Visual
+================================ */
 .hero__visual {
   position: absolute;
   z-index: 3;
@@ -268,7 +283,9 @@ button {
   will-change: transform, opacity;
 }
 
-/* Animations */
+/* ================================
+   Animations
+================================ */
 @keyframes textReveal {
   from {
     opacity: 0;
@@ -326,7 +343,9 @@ button {
   }
 }
 
-/* Large desktop */
+/* ================================
+   Responsive
+================================ */
 @media (min-width: 1600px) {
   :root {
     --hero-desktop-height: 1000px;
@@ -338,7 +357,6 @@ button {
   }
 }
 
-/* Laptop */
 @media (max-width: 1280px) {
   :root {
     --side-gap: 56px;
@@ -360,7 +378,6 @@ button {
   }
 }
 
-/* Tablet */
 @media (max-width: 1024px) {
   :root {
     --side-gap: 36px;
@@ -386,7 +403,6 @@ button {
   }
 }
 
-/* Mobile */
 @media (max-width: 767px) {
   :root {
     --side-gap: 22px;
@@ -440,7 +456,6 @@ button {
   }
 }
 
-/* Small mobile */
 @media (max-width: 480px) {
   .hero {
     min-height: 780px;

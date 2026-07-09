@@ -471,6 +471,6 @@ button {
 
   .hero__visual {
     width: 160vw;
-    bottom: 7%;
+    bottom: 0;
   }
 }

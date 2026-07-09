@@ -3,10 +3,12 @@
   --text: #f3f2f2;
   --muted: #c8c6c8;
   --yellow: #ffec25;
-  --yellow-dark: #e3cf00;
   --container: 1440px;
   --side-gap: 88px;
   --font-main: "Inter", Arial, sans-serif;
+
+  --hero-desktop-height: 980px;
+  --hero-image-top: 410px;
 }
 
 * {
@@ -24,8 +26,6 @@ body {
   font-family: var(--font-main);
   color: var(--text);
   overflow-x: hidden;
-
-  /* Body background image */
   background-color: var(--bg);
   background-image: url("../images/hero-bg.png");
   background-repeat: no-repeat;
@@ -45,12 +45,12 @@ button {
 /* Hero */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: var(--hero-desktop-height);
   overflow: hidden;
   background: transparent;
 }
 
-/* Remove all CSS generated background lines/gradients */
+/* Remove generated background effects */
 .hero::before,
 .hero::after,
 .hero__bg-lines {
@@ -70,7 +70,6 @@ button {
 }
 
 .brand {
-  position: relative;
   display: inline-flex;
   align-items: flex-start;
   font-size: 20px;
@@ -135,7 +134,7 @@ button {
   z-index: 4;
   width: min(calc(100% - (var(--side-gap) * 2)), var(--container));
   margin: 0 auto;
-  padding-top: clamp(88px, 10vw, 120px);
+  padding-top: 98px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
@@ -247,7 +246,7 @@ button {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: -2.5%;
+  top: var(--hero-image-top);
   width: min(80vw, 1220px);
   transform: translateX(-50%);
   pointer-events: none;
@@ -265,7 +264,11 @@ button {
   animation: marbleFloat 7s ease-in-out infinite;
 }
 
-/* Animation */
+.is-revealed {
+  will-change: transform, opacity;
+}
+
+/* Animations */
 @keyframes textReveal {
   from {
     opacity: 0;
@@ -303,7 +306,7 @@ button {
 @keyframes imageReveal {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(80px) scale(0.94);
+    transform: translateX(-50%) translateY(60px) scale(0.96);
   }
 
   to {
@@ -319,18 +322,32 @@ button {
   }
 
   50% {
-    transform: translateY(-16px) rotate(-0.35deg);
+    transform: translateY(-14px) rotate(-0.25deg);
   }
 }
 
-/* Responsive */
+/* Large desktop */
+@media (min-width: 1600px) {
+  :root {
+    --hero-desktop-height: 1000px;
+    --hero-image-top: 390px;
+  }
+
+  .hero__visual {
+    width: min(80vw, 1260px);
+  }
+}
+
+/* Laptop */
 @media (max-width: 1280px) {
   :root {
     --side-gap: 56px;
+    --hero-desktop-height: 900px;
+    --hero-image-top: 405px;
   }
 
   .hero__content {
-    padding-top: 100px;
+    padding-top: 92px;
   }
 
   .hero__btn {
@@ -340,10 +357,10 @@ button {
 
   .hero__visual {
     width: min(88vw, 1050px);
-    bottom: 1%;
   }
 }
 
+/* Tablet */
 @media (max-width: 1024px) {
   :root {
     --side-gap: 36px;
@@ -363,11 +380,13 @@ button {
   }
 
   .hero__visual {
-    width: 108vw;
+    top: auto;
     bottom: 2%;
+    width: 108vw;
   }
 }
 
+/* Mobile */
 @media (max-width: 767px) {
   :root {
     --side-gap: 22px;
@@ -415,11 +434,13 @@ button {
   }
 
   .hero__visual {
-    width: 138vw;
+    top: auto;
     bottom: 4%;
+    width: 138vw;
   }
 }
 
+/* Small mobile */
 @media (max-width: 480px) {
   .hero {
     min-height: 780px;
